@@ -1,3 +1,7 @@
+## Execution Context
+I have kept the file structure consistent with how it was originally shared. To run the python you just need to execute the main.py file in the Python folder. Once run, this will populate the tables in the ibotta.db file. To run the sql queries, you will need to uncomment the sql_questions() function in the main.py file (FYI if you try to run the Main() function twice, it will error out)
+
+==================================================================
 Ibotta Analytics Engineering Take Home Project
 =========
 
