@@ -1,17 +1,19 @@
 
 import db_utils
-import sys
 from pathlib import Path
-import pandas as pd
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATABASE_PATH = PROJECT_ROOT / "Database" / "ibotta.db"
+CSV_FOLDER = PROJECT_ROOT / "CSV_data"
 
 
 def main():
 
     #Establish connection to the ibotta.db file 
-    conn = db_utils.create_connection(f"for_candidate\\Database\\ibotta.db")
+    conn = db_utils.create_connection(DATABASE_PATH)
 
     #Find all of the csv file paths and db table names in the CSV_data folder. (I removed the row count from the file names and ensured the file names aligned to the corresponding database in ibotta.db to make this easier)
-    csv_folder = Path("for_candidate\\CSV_data")
+    csv_folder = Path(CSV_FOLDER)
     csv_path = [str(path) for path in csv_folder.glob("*.csv")]
     csv_names = [file.stem for file in csv_folder.glob("*.csv")]
 
